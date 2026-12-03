@@ -23,3 +23,5 @@
 }
 
 @media (max-width:900px) { .overview .info::after { width:160px; } }
+/* Preserve readable contrast for the original demo-token glyphs. */
+.coin.usd { background: #207759; }
