@@ -125,8 +125,11 @@ async function poolEvents(){const end=await client.getBlockNumber(),result=[];fo
 let activityRenderVersion=0;
 window.addEventListener('storage',event=>{if(location.hash==='#activity'&&(event.key==='demoActivity'||event.key?.startsWith('margin-demo-pending:')))route()});
 async function renderActivity(view){
+  const previousFilter=view.querySelector('#activity-filter')?.value,previousOrder=view.querySelector('#activity-order')?.value;
   const thisRun=++activityRenderVersion;
   view.innerHTML=`<div class="eyebrow">YOUR HISTORY</div><h1>Activity</h1><p>Transactions for the connected account, including on-chain events and locally submitted transactions.</p><div class="market-filters"><label>Type <select id="activity-filter"><option value="all">All types</option><option>Supply</option><option>Withdraw</option><option>Borrow</option><option>Repay</option><option>Liquidation</option><option>Collateral</option><option>E-Mode</option><option>Faucet</option><option>Approval</option></select></label><label>Order <select id="activity-order"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label></div><p id="activity-status" role="status"></p><div id="activity-results">${address?'Loading history…':'Connect a wallet to view history.'}</div>`;
+  if(previousFilter)view.querySelector('#activity-filter').value=previousFilter;
+  if(previousOrder)view.querySelector('#activity-order').value=previousOrder;
   if(!address)return;
   const expected=address.toLowerCase(), valid=()=>thisRun===activityRenderVersion&&view.isConnected&&location.hash==='#activity'&&address?.toLowerCase()===expected;
   let chain=[],local=[...activity],historyStatus='Loading on-chain history…';
