@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { repaymentBalanceAtConfirmation } from '../src/repayment-balance.js';
+const calls=[];
+const result=await repaymentBalanceAtConfirmation(async request=>{calls.push(request);return [0n,0n,625000n];},{asset:'0xasset',account:'0xaccount',blockNumber:42n});
+assert.equal(result,625000n,'partial repayment must use debt read at the confirmed block');
+assert.deepEqual(calls,[{asset:'0xasset',account:'0xaccount',blockNumber:42n}]);
+assert.equal(await repaymentBalanceAtConfirmation(async()=>[0n,0n,0n],{blockNumber:42n}),0n,'full repayment is reported as zero');
+assert.equal(await repaymentBalanceAtConfirmation(async()=>{throw Error('RPC unavailable')},{blockNumber:42n}),null,'a failed post-confirmation read must not report stale debt');
+let called=false;assert.equal(await repaymentBalanceAtConfirmation(async()=>{called=true},{blockNumber:undefined}),null);assert.equal(called,false,'a receipt without a block cannot establish the debt at confirmation');
+assert.equal(await repaymentBalanceAtConfirmation(async()=>[0n,0n,undefined],{blockNumber:42n}),null,'malformed RPC data is unavailable, not zero');
+console.log('PASS: partial, full and unavailable repayment balance at confirmation');

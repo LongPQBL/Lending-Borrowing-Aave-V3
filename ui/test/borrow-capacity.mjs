@@ -8,3 +8,13 @@ assert.equal(borrowCapacity({...asset,eligible:false},100000000000n),0n,'incompa
 assert.equal(borrowCapacity({...asset,enabled:false},100000000000n),0n,'disabled reserve blocks borrowing');
 assert.equal(borrowCapacity({...asset,price:0n},100000000000n),0n,'missing price cannot produce borrow capacity');
 console.log('PASS: estimated borrow capacity');
+
+const {borrowUnavailableReason}=await import('../src/borrow-capacity.js');
+assert.match(borrowUnavailableReason({...asset,connected:false},100n),/connect/i);
+assert.match(borrowUnavailableReason({...asset,connected:true,enabled:false},100n),/unavailable/i);
+assert.match(borrowUnavailableReason({...asset,connected:true,eligible:false},100n),/e-mode/i);
+assert.match(borrowUnavailableReason({...asset,connected:true,price:0n},100n),/price/i);
+assert.match(borrowUnavailableReason({...asset,connected:true,liquidity:0n},100n),/liquidity/i);
+assert.match(borrowUnavailableReason({...asset,connected:true,totalDebt:asset.borrowCap},100n),/cap/i);
+assert.match(borrowUnavailableReason({...asset,connected:true},0n),/borrowing power/i);
+assert.equal(borrowUnavailableReason({...asset,connected:true},10000000000n),'');

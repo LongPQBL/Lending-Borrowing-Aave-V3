@@ -12,9 +12,17 @@ The market is a testnet demo. This document records current evidence and outstan
 
 ## Still open
 
-- Add regression coverage for an account or chain change during every type of write and for closing/reopening liquidation while approval is pending.
+- Local fork tests cover account or network changes during faucet, supply, borrow, repay, withdraw, collateral, E-Mode and liquidation reviews; closing and reopening liquidation while approval is pending is covered too. These tests do not model every wallet implementation.
 - Review fee estimates and wallet/network changes under slow RPC and error conditions across all transaction types; transaction review now uses an L1 + L2 estimate where available. Fork tests cover account/network change in the shared write path. Replacement receipts with a different hash are treated as unresolved, including legitimate repricing; the user must inspect and explicitly clear an unresolved request. Fork coverage includes a cancellation replacement, but not repricing or replacement after reload.
-- Verify the remaining-debt display against stale and partial repayment cases. Rejected wallet requests are recorded as local activity; pending receipts are reconciled on startup and in Activity, and previous unresolved actions are blocked pending acknowledgement.
-- Validate liquidation discovery after chain reorganizations; the demo currently rescans a bounded confirmed range and labels discovery as incomplete.
-- Complete risk previews, price and user-position details, transaction-state handling and unavailable-reason display per `spec.md`, and cover error, stale-data and edge scenarios.
-- Visual work is not complete: the present UI remains a test harness. The proposed design is in `design-review.html` with embedded screenshots and an appendix listing Taste Skill gate findings. The gate reported 40 open findings on an earlier snapshot; later edits were not checked by that gate. The mockup has not replaced the running interface.
+- Remaining debt after repayment is read at the confirmed receipt block. Partial repayment and full aToken repayment have fork UI coverage; if the read fails, the display says it is unavailable instead of reusing an old balance. Rejected wallet requests are local activity, while unresolved requests require acknowledgement.
+- Liquidation discovery compares the confirmed block hash on the state and log RPCs before and after scanning; tests cover provider disagreement and a changing anchor. This reduces mixed-chain results but does not make the bounded, 12-confirmation candidate scan complete or prevent later reorganizations.
+- Borrow unavailable reasons now cover connection, reserve status, category compatibility, missing price/liquidity, cap and borrowing power; an above-limit amount no longer shows a health-factor prediction. Continue checking all risk previews and transaction states against `spec.md`, particularly stale-data and edge scenarios.
+- Visual work remains open: `design-review.html` contains illustrative mockups and the 40 historical Taste Skill findings. The gate evaluated an earlier snapshot; later changes and the working interface have not been verified by that gate.
+
+## Design integration branch
+
+The implementation applies the review direction to the working interface. Browser tests cover its desktop and mobile layouts; fork tests exercise the transaction flows with the new theme. The illustrations remain proposals rather than exact screenshots of every implemented state. The historical Taste Skill findings remain open; this demo is not a claim of Aave feature parity.
+
+- Design review update: the embedded mockups have revised contrast, button styles and header alignment. All 101 illustrated states pass an independent 320px overflow check, and statistical labels meet 4.5:1 against white. The Taste gate remains OPEN at its third round, and the independent check is not a gate pass.
+
+- Activity now keeps local records visible when event history fails, scopes them to the connected account, normalizes action filters and preserves the filter and order across other-tab updates. E-Mode shows eligible demo assets and current-to-estimated health factor. An isolated fork test checks two collateral assets, mixed category eligibility, incompatible debt, and category parameter labeling against on-chain outcomes.
