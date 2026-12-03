@@ -18,3 +18,5 @@
 .network-dot{display:inline-block;background:#557deb;width:8px;height:8px;border-radius:50%;margin-right:4px}.mobile-network small{color:#b69d86;letter-spacing:.1em}
 
 .network-icon{width:17px;height:17px;vertical-align:middle;margin-right:6px;border-radius:50%}
+
+.token-picker{position:relative;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.token-picker .coin{width:26px;height:26px;font-size:12px;flex:none}.token-picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.token-picker:focus-within{outline:2px solid #f2ddc9;outline-offset:3px}
