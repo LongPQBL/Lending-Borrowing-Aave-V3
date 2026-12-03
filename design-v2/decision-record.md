@@ -7,7 +7,7 @@
 - Primary actions: supply, withdraw, borrow, repay, change collateral/E-Mode, request demo tokens, liquidate.
 - Density: compact. Intensity 1. Motion 1. Light surfaces and restrained blue accent, semantic risk colors.
 - Existing stack: static HTML and CSS, Playwright present in ui; project icons copied from existing assets; no new framework or package.
-- Responsive: two-column account sections only when space permits; table rows stack into labeled values with fully visible actions on mobile; dialogs fit viewport and scroll internally.
+- Responsive: desktop-first; two-column account sections only when space permits. Mobile layouts are provisional and have not been reviewed in this deliverable.
 - Data: illustrative only, explicitly labeled in review and prototype. 2 dETH at $2,000 and 1,000 dUSD at $1 = $5,000 supplied; 1,000 dUSD borrowed = $4,000 net. Default max LTV 75%, threshold 80%, available $2,750, health factor 4.00. dETH/dUSD are underlying demo assets; aTokens represent supplied balances.
 - Assumptions: Connected browser-wallet flow only; wallet provider identity inferred only when supported. Testnet assets and price feed have no real monetary value; no external product falsely claimed available.
 - Proposed states are illustrations, not implemented transactions. Categories with unsupported debt are hypothetical where labeled.
