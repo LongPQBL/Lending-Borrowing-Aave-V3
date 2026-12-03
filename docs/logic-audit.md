@@ -23,4 +23,4 @@ The market is a testnet demo. This document records current evidence and outstan
 
 An isolated branch applies the review direction to the running interface without replacing the published UI. Browser tests cover the new desktop and mobile layout; the full fork suite covers the existing transaction flows with the new theme. The design report remains a proposal, and the earlier Taste Skill gate findings remain open; the branch is not a claim of completed design review or Aave feature parity.
 
-- Design review update: the embedded mockups have revised contrast, button styles and header alignment. Ten representative screens pass an independent 320px overflow check, and statistical labels meet 4.5:1 against white. The Taste gate remains OPEN at its third round, and the independent check is not a gate pass.
+- Design review update: the embedded mockups have revised contrast, button styles and header alignment. All 101 illustrated states pass an independent 320px overflow check, and statistical labels meet 4.5:1 against white. The Taste gate remains OPEN at its third round, and the independent check is not a gate pass.
