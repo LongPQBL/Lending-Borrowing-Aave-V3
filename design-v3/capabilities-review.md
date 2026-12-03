@@ -1,0 +1,27 @@
+# Demo capability check for design v3
+
+Source review only; no chain reads, wallet interactions or transactions were performed. Deployment script values are initial configuration, not proof of current on-chain values. Existing UI code shows intended behavior, not independently verified successful execution. The boards in [review.md](review.md) remain unapproved and the [state inventory](inventory.md) remains open.
+
+## Market and assets
+
+- The UI is configured for **Base Sepolia only** (chain ID 84532); it can request a wallet switch or add the chain. The selector says no mainnet markets are configured. Do not invent other networks or wallet providers. `ui/src/main.js:17-40`
+- Only **dETH** (Demo Ether, 18 decimals) and **dUSD** (Demo Dollar, 6 decimals) are configured; they are permissionless test tokens, not ETH or USDC. The deployed reserve script names their aTokens **adETH / adUSD** and variable debt tokens **vdETH / vdUSD**. The admin controls the demo price feeds; initial prices in the deployment script are $2,000 and $1 respectively. Treat prices, balances, rates and token marks in concepts as illustrative, never live facts. `contracts/DemoAssets.sol`, `contracts/DeployDemo.s.sol`, `ui/src/main.js:24-26`
+- Each token's `faucet()` mints **1,000 units per call** to the caller; the UI offers each token in a testnet faucet modal with review and fee estimate. These tokens are not native ETH for gas. No cooldown appears in this contract. `contracts/DemoAssets.sol`, `ui/src/main.js:59`
+
+## Position and transactions
+
+- Supply, withdraw, borrow and repay are implemented in the UI. Repay source is the same underlying token in the wallet or its supplied aToken; no cross-asset repayment is shown. Review/approval, fee, estimated bounds and risk preview depend on the chosen transaction and current state; simulations and on-chain checks remain authoritative. `ui/src/main.js:94-96`
+- The dashboard calculates net worth as all supplied value minus debt, and differentiates total supplied from enabled collateral. It presents reserve supply and borrow rates; do not invent a live net APY or rewards. The current LTV is debt divided by enabled collateral value; maximum LTV and liquidation threshold come from account data. A borrow estimate is limited by borrowing power, reserve liquidity and any remaining borrow cap. `ui/src/main.js:42,120`, `ui/src/borrow-capacity.js`
+- Collateral toggling affects the entire supply of that asset. The interface previews the estimated health factor and warns that the transaction can fail if market requirements are not met; it simulates the write before review. Do not promise that disabling is always possible. `ui/src/main.js:58,100,165`
+- The deployment script configures default LTV **75%**, liquidation threshold **80%**, liquidation bonus **105%** (a 5% bonus) for both assets. E-Mode category 1 is **Demo correlated**, with **90% LTV**, **93% threshold**, **102.5% bonus** (2.5%); both demo assets are configured as collateral and borrowable. The UI offers Default and category 1, reads category details and eligibility, and disables selection if existing debt is incompatible. Do not invent categories. Verify actual chain state before treating these initial values as current. `contracts/DeployDemo.s.sol`, `ui/src/main.js:103-111`
+- Liquidation UI supports address lookup and scanning, and checks debt and health factor below 1 before enabling liquidation. The user selects debt and enabled collateral, estimates debt repaid, gross collateral, protocol fee and net received, and can choose aTokens. The position, oracle price, protocol close limits and wallet funds may change before execution; the preview is an estimate, not a guarantee. Approval and re-review may be required. `ui/src/main.js:116-117`
+
+## Consistent illustrative arithmetic
+
+Assume initial script prices, 1 dETH supplied and enabled as collateral, and 1,000 dUSD borrowed; ignore interest, fees, caps and liquidity. Supplied/collateral value is $2,000; debt is $1,000; net worth is $1,000; current LTV is **50%**. In Default, max LTV is **75%**, threshold is **80%**, remaining borrowing power is **$500**, and health factor is **1.60** ($2,000 × 80% ÷ $1,000). In Demo correlated E-Mode, max LTV is **90%**, threshold **93%**, remaining borrowing power **$800**, and health factor **1.86**. On a 0–100% common LTV scale, place markers at 50/75/80% or 50/90/93% respectively. Values are hypothetical, not a claim of available liquidity or a live position.
+
+For a repayment example, 1,000 dUSD debt with 400 dUSD in the selected source permits at most 400 dUSD from that source and leaves approximately 600 dUSD debt before accrued interest. Do not show the other source's balance as spendable without switching sources. For a no-debt position, health factor is displayed as a dash rather than an invented finite value.
+
+## Open verification
+
+Confirm deployed addresses, current prices, category configuration, liquidity, rates and cap values directly from the target chain before implementation. Verify complete UI transaction states, actual wallet/provider compatibility, approval and rejection recovery, and the accuracy of dynamic previews with live or controlled fork tests. Discovery and activity may be limited by RPC/log availability; do not represent incomplete results as a full history or an exhaustive liquidation list. No accessibility, responsive or visual sign-off follows from this source review.

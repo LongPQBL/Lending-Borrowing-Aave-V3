@@ -103,3 +103,7 @@ These five boards are generated exploratory images, not pixel-exact final design
 ### Review and coverage
 
 Priority findings: (1) inconsistent navigation and branding across boards; (2) generated arithmetic and borrowing-power bar disagree; (3) wallet / E-Mode / network capabilities are not verified; (4) alignment, sort indicators and token presentation need a proper editable design system; (5) only a selection of states was generated. A bitmap cannot be audited for keyboard accessibility, dynamic behavior or responsive performance. The full state inventory, independent visual review, completed final screens and UI implementation remain outstanding.
+
+### Additional direct Aave interaction
+
+On Base Sepolia Test Mode, entering an amount larger than the available USDC supply balance was clamped to the available balance in the observed session. The percentage menu presented 25%, 50% and 75%; selecting 50% populated the input and recomputed the projected health factor. The supplied-asset extra menu exposed Details (Swap was disabled in this testnet state). The connected-wallet panel provided connected status, address, network switch and disconnect. Network and category choices in the independent demo must follow the user's requested navigation and the demo's configured networks rather than pretending the Aave mainnet list is deployed in this project.
