@@ -4,7 +4,7 @@ Status: visual exploration, not production UI or verified implementation. Exampl
 
 ## Reference evidence
 
-Aave interface source was examined at commit `1f4e256234884bf7da4d0264214deb48204a4035`. The browser was unavailable in this session; direct interaction and test transactions were not performed. Previous observations of Aave's live UI are useful but are not a fresh verification of current behavior.
+Aave interface source was examined at commit `1f4e256234884bf7da4d0264214deb48204a4035`. The browser was unavailable during an earlier session; Aave Base Sepolia was subsequently inspected directly, and one testnet Borrow was completed with user confirmation. See the testnet interaction record below.
 
 - [Dashboard top panel](https://github.com/aave/interface/blob/1f4e256234884bf7da4d0264214deb48204a4035/src/modules/dashboard/DashboardTopPanel.tsx): Net worth, Net APY, conditional Health factor and Available rewards. The demo should show rewards only if supported by its data and contracts.
 - [Supplied positions](https://github.com/aave/interface/blob/1f4e256234884bf7da4d0264214deb48204a4035/src/modules/dashboard/lists/SuppliedPositionsList/SuppliedPositionsList.tsx): Balance, APY and Collateral totals and collateral column.
@@ -107,3 +107,11 @@ Priority findings: (1) inconsistent navigation and branding across boards; (2) g
 ### Additional direct Aave interaction
 
 On Base Sepolia Test Mode, entering an amount larger than the available USDC supply balance was clamped to the available balance in the observed session. The percentage menu presented 25%, 50% and 75%; selecting 50% populated the input and recomputed the projected health factor. The supplied-asset extra menu exposed Details (Swap was disabled in this testnet state). The connected-wallet panel provided connected status, address, network switch and disconnect. Network and category choices in the independent demo must follow the user's requested navigation and the demo's configured networks rather than pretending the Aave mainnet list is deployed in this project.
+
+## Application test evidence (local implementation)
+
+On 4 December 2026, `npm test` completed with exit code 0 against a local Vite server. `npm run test:fork` completed with exit code 0 using a local Anvil fork of Base Sepolia and a separate local Vite server. The fork suite exercised wallet, faucet, supply, collateral, E-Mode, borrow, aToken repayment, withdraw, liquidation, wallet rejection and account/network-change safety. Fork balances and transactions were local. This verifies the existing application under those tests, not the static v3 design studies or every possible button, wallet, account, network and chain condition.
+
+## Consolidated review
+
+[Open the standalone desktop review](desktop-review.html): 86 listed states plus Faucet review and a multiwallet discovery concept, each as an embedded image. [Open the inventory](inventory.md) to navigate by state. These remain static, unapproved designs; the screenshots do not execute actions. The multiwallet discovery concept is not implemented. Repay source uses a separate illustrative position with 100 adUSD supplied and disabled as collateral, 400 dUSD in the wallet and 1,000 dUSD debt.
