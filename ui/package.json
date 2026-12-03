@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "test": "node --test"
+    "test": "node test/browser.mjs && node test/wallet.mjs",
+    "test:onchain": "node test/liquidation.mjs && node test/transactions.mjs"
   },
   "keywords": [],
   "author": "",

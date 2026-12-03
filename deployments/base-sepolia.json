@@ -6,7 +6,21 @@
   "configurator": "0x38aC448E69c404003ad4ccC263813d3D31481f8A",
   "oracle": "0x1B0B83356a0b16e6974c6179fBd156f9c7B63b10",
   "assets": [
-    {"symbol":"dETH","address":"0xb86B745addB839296a84E21390f9479971c02751","decimals":18,"priceFeed":"0x140E3262E693BeC20152fA2adF71460a24f31950"},
-    {"symbol":"dUSD","address":"0x7f694cEd11Ac412347f141AE91B715d01C5Dc4b8","decimals":6,"priceFeed":"0x5D5215fD1113Aa1BF4de5f0a40eC7291DF11fDb1"}
-  ]
+    {
+      "symbol": "dETH",
+      "address": "0xb86B745addB839296a84E21390f9479971c02751",
+      "decimals": 18,
+      "priceFeed": "0x140E3262E693BeC20152fA2adF71460a24f31950"
+    },
+    {
+      "symbol": "dUSD",
+      "address": "0x7f694cEd11Ac412347f141AE91B715d01C5Dc4b8",
+      "decimals": 6,
+      "priceFeed": "0x5D5215fD1113Aa1BF4de5f0a40eC7291DF11fDb1"
+    }
+  ],
+  "liquidationDataProvider": "0xaD12F199404d4dBB515b1189f1EF7a6eEDB5De88",
+  "addressesProvider": "0xDA0bD237490530c617e2d3524589928C93a66fd3",
+  "poolDataProvider": "0x5C18a462b8C696A9d83894fA48A89422A61000A1",
+  "startBlock": 66817007
 }

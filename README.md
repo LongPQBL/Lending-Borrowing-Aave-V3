@@ -21,3 +21,11 @@ Open the local URL shown by Vite and connect a wallet configured for Base Sepoli
 The testnet asset and deployment sources are in `contracts/`. They are intended to be staged under the scripts directory of the pinned Aave Origin checkout described in `contracts/README.md`. Deployment source uses test-only mutable price feeds and an unrestricted faucet: never use these contracts with real value.
 
 The UI smoke test uses local Chrome and a running development server: `node test/browser.mjs` from `ui/`. `test/transactions.mjs` sends real testnet transactions and requires a local funded deployer wallet. Never place a wallet private key in the repository. The tests may incur Base Sepolia gas fees.
+
+### Reproduce the protocol checkout
+
+Run `./scripts/setup-protocol.sh` to prepare the pinned Aave V3 Origin checkout and stage the demo scripts. It refuses to overwrite differing script files. Run `forge test --match-path tests/DemoAssets.t.sol` in `protocol/` to check the faucet token and oracle access control.
+
+### Browser transaction tests
+
+Start the UI first. `node test/transactions.mjs` creates a temporary funded test actor and runs wallet, faucet, supply, collateral, E-Mode, borrow, repay and withdraw through the UI. `node test/liquidation.mjs` creates a separate borrower and liquidator, temporarily changes the demo oracle price and restores it in a `finally` block. Both tests send on-chain transactions and consume test ETH. Set `DEMO_WALLET_FILE` to a local test wallet JSON path and optionally `BASE_SEPOLIA_RPC` or `CHROME_PATH` for the test environment. Never run the oracle-changing test on a shared production market.

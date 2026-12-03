@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Testnet smoke: borrow, approve, repay, withdraw and restore a small position."""
-import json, subprocess, sys
+import json, os, subprocess, sys
 from pathlib import Path
-wallet = json.loads(Path('/Users/long/.codex/aave-base-sepolia/deployer.json').read_text())[0]
+wallet = json.loads(Path(os.environ.get('DEMO_WALLET_FILE', str(Path.home() / '.codex/aave-base-sepolia/deployer.json'))).read_text())[0]
 key = wallet.get('private_key') or wallet.get('privateKey')
 rpc = 'https://sepolia.base.org'
 user = wallet['address']
