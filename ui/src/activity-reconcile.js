@@ -5,6 +5,7 @@ export async function reconcilePending(entries, getReceipt) {
       const receipt = await getReceipt(entry.hash);
       if (receipt?.status === 'success' || receipt?.status === 'reverted') {
         entry.state = receipt.status === 'success' ? 'Success' : 'Failed';
+        entry.reconciled = true;
         changed = true;
       }
     } catch { /* A missing receipt may mean the transaction is still pending. */ }

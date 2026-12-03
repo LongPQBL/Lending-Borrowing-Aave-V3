@@ -13,9 +13,8 @@ The market is a testnet demo. This document records current evidence and outstan
 ## Still open
 
 - Add regression coverage for an account or chain change during every type of write and for closing/reopening liquidation while approval is pending.
-- Add explicit review and network-fee estimates for liquidation, collateral, E-Mode and faucet, including Base L1 data fees where determinable.
-- Add reserve liquidity alongside the user's estimated borrowable amount in the Assets to borrow table.
-- Reconcile locally pending transactions after reload, report actual receipt status and remaining debt after max repayment, and distinguish rejected requests from chain events.
-- Improve liquidation candidate discovery finality and reorganization handling; discovery now limits the scanned block range and is explicitly incomplete.
+- Review fee estimates and wallet/network changes under slow RPC and error conditions across all transaction types; transaction review now uses an L1 + L2 estimate where available.
+- Report remaining debt after max repayment, and distinguish rejected requests from chain events. Locally pending receipts are reconciled on startup and in Activity; identical action types are blocked while a previous submission remains pending.
+- Validate liquidation discovery after chain reorganizations; the demo currently rescans a bounded confirmed range and labels discovery as incomplete.
 - Complete risk previews, price and user-position details, transaction-state handling and unavailable-reason display per `spec.md`, and cover error, stale-data and edge scenarios.
 - Visual work is not complete: the present UI is only a test harness. `screen-state-inventory.md` enumerates required design states. No visual review artifact has yet been produced.

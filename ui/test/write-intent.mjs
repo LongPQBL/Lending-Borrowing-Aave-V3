@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {writeIntent,readIntent,clearIntent,operationFor} from '../src/write-intent.js';
+const map=new Map(),storage={setItem:(k,v)=>map.set(k,v),getItem:k=>map.get(k)??null,removeItem:k=>map.delete(k)};
+const key={account:'0xabc',action:'supply'};
+writeIntent(storage,key,{state:'awaiting-wallet'});assert.equal(readIntent(storage,key).state,'awaiting-wallet');
+writeIntent(storage,key,{state:'submitted',hash:'0x'+'1'.repeat(64)});assert.equal(readIntent(storage,key).hash,'0x'+'1'.repeat(64));assert.equal(operationFor('repayWithATokens'),operationFor('repay'));
+clearIntent(storage,key);assert.equal(readIntent(storage,key),null);
+storage.setItem('margin-demo-intent:0xabc:supply','null');assert.throws(()=>readIntent(storage,key),/Invalid transaction intent/);storage.setItem('margin-demo-intent:0xabc:supply','{"state":"submitted"}');assert.throws(()=>readIntent(storage,key),/Invalid transaction intent/);
+assert.throws(()=>writeIntent({setItem(){throw Error('quota')}},key,{}),/quota/);
+console.log('PASS: persistent transaction intent');
