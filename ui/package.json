@@ -8,7 +8,7 @@
     "build": "vite build",
     "test": "node test/flow-lock.mjs && node test/borrow-capacity.mjs && node test/activity-reconcile.mjs && node test/fee-estimate.mjs && node test/risk-state.mjs && node test/discovery-window.mjs && node test/pending-transaction.mjs && node test/pending-store.mjs && node test/write-intent.mjs && node test/browser.mjs && node test/wallet.mjs",
     "test:onchain": "node test/liquidation.mjs && node test/transactions.mjs",
-    "test:fork": "node test/fork-check.mjs && node test/intent-ui.mjs && node test/legacy-intent-ui.mjs && node test/intent-storage-ui.mjs && node test/wallet-rejected-activity.mjs && node test/liquidation.mjs && node test/transactions.mjs"
+    "test:fork": "node test/fork-check.mjs && node test/intent-ui.mjs && node test/legacy-intent-ui.mjs && node test/intent-storage-ui.mjs && node test/intent-hash-ui.mjs && node test/network-change-ui.mjs && CHANGE_KIND=account node test/network-change-ui.mjs && node test/replaced-transaction-fork.mjs && node test/wallet-rejected-activity.mjs && node test/liquidation.mjs && node test/transactions.mjs"
   },
   "keywords": [],
   "author": "",
