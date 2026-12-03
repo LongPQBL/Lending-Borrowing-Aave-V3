@@ -1,0 +1,12 @@
+{
+  "chainId": 84532,
+  "type": "testnet demo; not an official Aave market",
+  "deployer": "0xE932aB1f3eB82de7036812637Ef691C7815Ae956",
+  "pool": "0xd338733D4caF463Bf3d6cCa66eF0E6380A65979a",
+  "configurator": "0x38aC448E69c404003ad4ccC263813d3D31481f8A",
+  "oracle": "0x1B0B83356a0b16e6974c6179fBd156f9c7B63b10",
+  "assets": [
+    {"symbol":"dETH","address":"0xb86B745addB839296a84E21390f9479971c02751","decimals":18,"priceFeed":"0x140E3262E693BeC20152fA2adF71460a24f31950"},
+    {"symbol":"dUSD","address":"0x7f694cEd11Ac412347f141AE91B715d01C5Dc4b8","decimals":6,"priceFeed":"0x5D5215fD1113Aa1BF4de5f0a40eC7291DF11fDb1"}
+  ]
+}
