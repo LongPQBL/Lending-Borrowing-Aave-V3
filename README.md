@@ -29,3 +29,7 @@ Run `./scripts/setup-protocol.sh` to prepare the pinned Aave V3 Origin checkout 
 ### Browser transaction tests
 
 Start the UI first. `node test/transactions.mjs` creates a temporary funded test actor and runs wallet, faucet, supply, collateral, E-Mode, borrow, repay and withdraw through the UI. `node test/liquidation.mjs` creates a separate borrower and liquidator, temporarily changes the demo oracle price and restores it in a `finally` block. Both tests send on-chain transactions and consume test ETH. Set `DEMO_WALLET_FILE` to a local test wallet JSON path and optionally `BASE_SEPOLIA_RPC` or `CHROME_PATH` for the test environment. Never run the oracle-changing test on a shared production market.
+
+### Deployment
+
+The UI deploys from `main` to GitHub Pages via `.github/workflows/deploy-pages.yml` after Pages is enabled for the repository. Because this is a public repository, the hosted testnet UI is public. It connects only to the Base Sepolia demo market; demo tokens have no monetary value.
