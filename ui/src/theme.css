@@ -21,3 +21,5 @@
   .overview .stat:nth-child(3n) .info::after { left: 0; right: auto; }
   .overview .stat:nth-child(even) .info::after { left: auto; right: 0; }
 }
+
+@media (max-width:900px) { .overview .info::after { width:160px; } }
