@@ -1,0 +1,86 @@
+{
+ "url": "http://127.0.0.1:5300/index.html",
+ "views": {
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 0,
+   "scrollHeight": 1069,
+   "screens": 1.19,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "div",
+     "id": "",
+     "cls": "title",
+     "top": 154,
+     "h": 130,
+     "hScreens": 0.14,
+     "offGrid": 130,
+     "tiles": [
+      {
+       "file": "desktop-sec-01-a.jpg",
+       "scrollY": 154
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "div",
+     "id": "",
+     "cls": "notice",
+     "top": 316,
+     "h": 46,
+     "hScreens": 0.05,
+     "offGrid": 46,
+     "tiles": [
+      {
+       "file": "desktop-sec-02-a.jpg",
+       "scrollY": 169,
+       "cutTop": 147,
+       "height": 46
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "overview",
+     "cls": "overview",
+     "top": 380,
+     "h": 145,
+     "hScreens": 0.16,
+     "offGrid": 145,
+     "tiles": [
+      {
+       "file": "desktop-sec-03-a.jpg",
+       "scrollY": 169,
+       "cutTop": 211,
+       "height": 145
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "",
+     "cls": "market",
+     "top": 593,
+     "h": 312,
+     "hScreens": 0.35,
+     "offGrid": 312,
+     "tiles": [
+      {
+       "file": "desktop-sec-04-a.jpg",
+       "scrollY": 169,
+       "cutTop": 424,
+       "height": 312
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-12-03T08:13:02.587Z"
+}
