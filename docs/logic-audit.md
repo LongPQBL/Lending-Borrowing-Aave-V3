@@ -12,7 +12,7 @@ The market is a testnet demo. This document records current evidence and outstan
 
 ## Still open
 
-- Add regression coverage for an account or chain change during every type of write. Closing and reopening liquidation while approval is pending is covered on a local fork.
+- Local fork tests cover account or network changes during faucet, supply, borrow, repay, withdraw, collateral, E-Mode and liquidation reviews; closing and reopening liquidation while approval is pending is covered too. These tests do not model every wallet implementation.
 - Review fee estimates and wallet/network changes under slow RPC and error conditions across all transaction types; transaction review now uses an L1 + L2 estimate where available. Fork tests cover account/network change in the shared write path. Replacement receipts with a different hash are treated as unresolved, including legitimate repricing; the user must inspect and explicitly clear an unresolved request. Fork coverage includes a cancellation replacement, but not repricing or replacement after reload.
 - Remaining debt after repayment is read at the confirmed receipt block. Partial repayment and full aToken repayment have fork UI coverage; if the read fails, the display says it is unavailable instead of reusing an old balance. Rejected wallet requests are local activity, while unresolved requests require acknowledgement.
 - Liquidation discovery compares the confirmed block hash on the state and log RPCs before and after scanning; tests cover provider disagreement and a changing anchor. This reduces mixed-chain results but does not make the bounded, 12-confirmation candidate scan complete or prevent later reorganizations.
@@ -24,3 +24,5 @@ The market is a testnet demo. This document records current evidence and outstan
 An isolated branch applies the review direction to the running interface without replacing the published UI. Browser tests cover the new desktop and mobile layout; the full fork suite covers the existing transaction flows with the new theme. The design report remains a proposal, and the earlier Taste Skill gate findings remain open; the branch is not a claim of completed design review or Aave feature parity.
 
 - Design review update: the embedded mockups have revised contrast, button styles and header alignment. All 101 illustrated states pass an independent 320px overflow check, and statistical labels meet 4.5:1 against white. The Taste gate remains OPEN at its third round, and the independent check is not a gate pass.
+
+- Activity now keeps local records visible when event history fails, scopes them to the connected account, normalizes action filters and preserves the filter and order across other-tab updates. E-Mode shows eligible demo assets and current-to-estimated health factor. Multi-collateral and incompatible-debt E-Mode preview coverage remains to be expanded.
