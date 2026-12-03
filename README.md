@@ -33,3 +33,10 @@ Start the UI first. `node test/transactions.mjs` creates a temporary funded test
 ### Deployment
 
 The UI deploys from `main` to GitHub Pages via `.github/workflows/deploy-pages.yml` after Pages is enabled for the repository. Because this is a public repository, the hosted testnet UI is public. It connects only to the Base Sepolia demo market; demo tokens have no monetary value.
+
+
+### Local fork checks
+
+The browser suite can exercise the deployed market on a local Anvil fork without consuming Base Sepolia ETH. Start Anvil with `anvil --fork-url https://base-sepolia-rpc.publicnode.com --chain-id 84532 --port 18545 --allow-origin '*'`. Give the demo deployer a local fork balance using `anvil_setBalance` on that local RPC only. Start a separate Vite instance with `VITE_RPC_URL=http://127.0.0.1:18545 VITE_LOG_RPC_URL=http://127.0.0.1:18545 npm run dev -- --port 5175 --strictPort --bypass-lock` from `ui/`. Then run `BASE_SEPOLIA_RPC=http://127.0.0.1:18545 DEMO_UI_URL=http://127.0.0.1:5175/ DEMO_FORK_TEST=1 npm run test:fork` from `ui/`. The suite validates that fork endpoints are local. Results on a fork are not live testnet receipts. The liquidation test temporarily changes the fork oracle and restores it.
+
+The visual design study is [docs/design-review.html](docs/design-review.html). It is a self-contained review document with illustrative values and embedded screenshots, not the live application. `design/capture.mjs` rebuilds the document from `design/mockup.html` using a local Chrome installation.
