@@ -10,7 +10,7 @@
 - Mode: light; accent: restrained blue; status colors only when meaningful.
 - Stack: Vite, plain JavaScript, CSS and viem; existing routing and transactions remain authoritative.
 - Identity and data: Aave V3 branding, visible demo identification; dETH/dUSD are underlying test tokens and corresponding aTokens are distinct. Mock figures must be labeled illustrative.
-- User decisions: no redundant page introductions or explanatory footer; data one measure per column, amount and USD paired within that measure; actions aligned with rows; sort indicators before sortable headers; Base network icon and compact chevron; all product copy in English.
+- User decisions: no redundant page introductions or explanatory footer; data one measure per column, amount and USD paired within that measure; actions aligned with rows; sort indicators before sortable headers with the left edge of each indicator aligned to the data below; use the Aave desktop arrangement (supplied positions above supplyable assets on the left, borrowed positions above borrowable assets on the right); Base network icon and compact chevron; all product copy in English.
 
 ## Work plan
 
