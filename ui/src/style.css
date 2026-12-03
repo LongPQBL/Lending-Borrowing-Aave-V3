@@ -14,3 +14,7 @@
 :focus-visible{outline:2px solid #f2ddc9;outline-offset:3px}
 
 .risk-fill.warning{background:#dba84f}.risk-fill.danger{background:#ef8068}.risk-marker.current{height:25px;top:-8px;width:3px;background:#fff}
+
+.network-dot{display:inline-block;background:#557deb;width:8px;height:8px;border-radius:50%;margin-right:4px}.mobile-network small{color:#b69d86;letter-spacing:.1em}
+
+.network-icon{width:17px;height:17px;vertical-align:middle;margin-right:6px;border-radius:50%}
