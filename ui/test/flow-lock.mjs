@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {lockControls} from '../src/flow-lock.js';
+const originallyDisabled={disabled:true}, editable={disabled:false};
+const container={querySelectorAll:()=>[originallyDisabled,editable]};
+const restore=lockControls(container);
+assert.equal(originallyDisabled.disabled,true);
+assert.equal(editable.disabled,true);
+restore();
+assert.equal(originallyDisabled.disabled,true,'must preserve a control that was already disabled');
+assert.equal(editable.disabled,false,'must restore the editable control');
+console.log('PASS: control locking preserves prior disabled states');
