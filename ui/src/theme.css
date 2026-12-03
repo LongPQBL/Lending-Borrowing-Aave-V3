@@ -68,3 +68,40 @@
 .network-chevron { flex: none; color: #526b63; }
 #dashboard-content > .overview { margin-top: 0; }
 @media(max-width:500px) { .brand-logo { width: 68px; } }
+#connect { white-space: nowrap; }
+@media (min-width:901px) and (max-width:1100px) {
+  header { padding-inline: 20px; gap: 20px; }
+  nav { gap: 16px; }
+  .head-actions { gap: 8px; }
+}
+/* Market and position pages use one shared column system on desktop. */
+.market-table-header,.market-card { display:grid; grid-template-columns:minmax(100px,1fr) minmax(100px,1fr) minmax(70px,.65fr) minmax(100px,1fr) minmax(70px,.65fr) minmax(100px,1fr) minmax(180px,auto); gap:12px; align-items:center; }
+.market-table-header {padding:12px 16px;color:#526b63;font-size:12px;}
+.market-card {margin:0;border-radius:0;padding:16px;border-bottom:0;}
+.market-card:last-child {border-bottom:1px solid #e1e9e7;border-radius:0 0 10px 10px;}
+.market-card .row-actions {grid-column:auto;flex-wrap:nowrap;justify-content:flex-end;}
+.market-metric {min-width:0;font-size:13px;}
+.market-metric b {font-weight:600;white-space:nowrap;}
+.market-metric small {margin:4px 0 0;}
+.data-panel {background:#fff;border:1px solid #e1e9e7;border-radius:10px;padding:20px;margin-top:24px;}
+.data-panel h2 {font-size:18px;}
+.borrower-search {display:flex;align-items:center;gap:16px;margin:24px 0;}
+.borrower-search label {margin:0;white-space:nowrap;}
+.borrower-search>div {display:flex;gap:8px;align-items:center;min-width:0;}
+.borrower-search input {width:min(440px,55vw);}
+.asset-actions {display:flex;gap:8px;flex-wrap:wrap;margin:20px 0;}
+.asset-detail-heading .contract-links {margin-left:6px;}
+.asset-network {margin:6px 0;}
+.activity-panel {min-height:90px;}
+@media(max-width:900px){
+ .market-table-header {display:none;}
+ .market-card {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:10px 0;border:1px solid #e1e9e7!important;border-radius:10px!important;}
+ .market-card .asset-name,.market-card .row-actions {grid-column:1/-1;}
+ .market-card .row-actions {justify-content:flex-start;}
+ .market-metric::before {content:attr(data-label);display:block;font-size:12px;color:#526b63;margin-bottom:5px;}
+ .market-metric b {white-space:normal;overflow-wrap:anywhere;}
+ .borrower-search {align-items:stretch;flex-direction:column;gap:8px;}
+ .borrower-search input {width:100%;min-width:0;}
+ .borrower-search>div {width:100%;}
+ .borrower-search button {flex-shrink:0;}
+}
