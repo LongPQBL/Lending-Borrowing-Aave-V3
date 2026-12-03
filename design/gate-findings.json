@@ -1,0 +1,247 @@
+{
+  "status": "open",
+  "round": 3,
+  "note": "Gate results refer to a previous prototype snapshot; subsequent edits have not been checked by the gate.",
+  "findings": [
+    {
+      "check": "flush",
+      "where": "section.card:nth-of-type(1) > div.row:nth-of-type(4) > div.actions > button.subtle \"Supply\"",
+      "msg": "its button sits -187px above the rule on top of section.card:nth-of-type(2)",
+      "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)"
+    },
+    {
+      "check": "flush",
+      "where": "section.card:nth-of-type(3) > div.row:nth-of-type(4) > div.actions > button.subtle \"Supply\"",
+      "msg": "its button sits -187px above the rule on top of section.card:nth-of-type(4)",
+      "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)"
+    },
+    {
+      "check": "sample-label",
+      "where": "main#app > div.notice \"Testnet market · Demo tokens have no mon\"",
+      "msg": "a note that the page's names or figures are examples (\"Prices are controlled by the demo\"): it reads as an apology and undercuts every claim",
+      "fix": "drop the \"sample\" tags and any note that names and figures are examples: take each from the brief, or remove the claim"
+    },
+    {
+      "check": "card-visual",
+      "where": "main#app > div.grid \"Your supplies ↕ Sort ↕ Asset ↕ Balance /\"",
+      "msg": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+      "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+      "check": "button-styles",
+      "where": "(one screen)",
+      "msg": "3 button styles on one screen: soft, fill #ffffff, outline #dce4e3 (\"Faucet\"); soft, fill #e8f3f0 (\"Supply\"); soft, fill #11685f, outline #11685f (\"0x4B2C…8F31\"); the odd one out: \"0x4B2C…8F31\"",
+      "fix": "one primary and one secondary button: one shape, one height per size, one label size"
+    },
+    {
+      "check": "button-styles",
+      "where": "(the page)",
+      "msg": "3 button styles on the page: soft, fill #ffffff, outline #dce4e3 x18 (\"Faucet\"); soft, fill #11685f, outline #11685f x1 (\"0x4B2C…8F31\"); soft, fill #e8f3f0 x5 (\"Supply\")",
+      "fix": "one primary and one secondary button: one shape, one height per size, one label size"
+    },
+    {
+      "check": "button-styles",
+      "where": "main#app > div.topline > button \"↻ Refresh\"",
+      "msg": "one button style (soft, fill #ffffff, outline #dce4e3) in 2 heights: 33, 39px (\"↻ Refresh\" 39px, \"Withdraw\" 33px)",
+      "fix": "one primary and one secondary button: one shape, one height per size, one label size"
+    },
+    {
+      "check": "copy-buttons",
+      "where": "section.card:nth-of-type(1) > div.row:nth-of-type(3) > div.actions > button:nth-of-type(4) \"Details\"",
+      "msg": "\"Details\" says nothing about what comes next (7 buttons)",
+      "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")"
+    },
+    {
+      "check": "off-grid",
+      "where": "header.top > div.logo \"Mmargin\"",
+      "msg": "left edge at 110px, 12px off the page margin at 98px (8 elements, like div.eyebrow)",
+      "fix": "move it onto the page margin, or the column edge its section uses"
+    },
+    {
+      "check": "text-contrast",
+      "where": "header.top > nav.nav > span:nth-of-type(1) \"Markets\"",
+      "msg": "a caption, label or muted line in #6a7b7b on #ffffff reads 4.44:1 (needs 4.5:1); 3 like it, like \"Liquidations\", \"Activity\"",
+      "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+      "check": "text-contrast",
+      "where": "main#app > div.eyebrow \"BASE SEPOLIA · DEMO MARKET\"",
+      "msg": "a caption, label or muted line in #56827b on #f5f7f7 reads 4.01:1 (needs 4.5:1)",
+      "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+      "check": "text-contrast",
+      "where": "main#app > div.topline > div > p \"Manage your lending and borrowing positi\"",
+      "msg": "a caption, label or muted line in #718381 on #f5f7f7 reads 3.71:1 (needs 4.5:1)",
+      "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+      "check": "text-contrast",
+      "where": "main#app > section.stats > div.stat:nth-of-type(1) > small \"Net worth i\"",
+      "msg": "a caption, label or muted line in #81918f on #ffffff reads 3.29:1 (needs 4.5:1); 22 like it, like \"Total supplied i\", \"Total borrowed i\", \"Health factor i\"",
+      "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+      "check": "text-contrast",
+      "where": "section.stats > div.stat:nth-of-type(4) > b > span.tag \"Healthy\"",
+      "msg": "a caption, label or muted line in #278161 on #e5f5ee reads 4.23:1 (needs 4.5:1)",
+      "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+      "check": "text-contrast",
+      "where": "section.card > div.cardhead > div > p \"Available to borrow $2,750.00\"",
+      "msg": "a caption, label or muted line in #718381 on #ffffff reads 3.99:1 (needs 4.5:1); 6 like it, like \"$2,750.00\", \"Current LTV 20.00%\", \"Max LTV 75.00%\"",
+      "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+      "check": "text-contrast",
+      "where": "div.grid > section.card:nth-of-type(1) > div.tablehead > span:nth-of-type(1) \"↕ Asset\"",
+      "msg": "a caption, label or muted line in #8b9b98 on #ffffff reads 2.9:1 (needs 4.5:1); 12 like it, like \"↕ Balance / ↕ APY\", \"Actions\", \"↕ Asset\"",
+      "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+      "check": "text-contrast",
+      "where": "section.card:nth-of-type(1) > div.row:nth-of-type(4) > span.asset > span.coin.usd \"$\"",
+      "msg": "a caption, label or muted line in #ffffff on #35a17d reads 3.21:1 (needs 4.5:1); 4 like it, like \"$\", \"$\", \"$\"",
+      "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+      "check": "section-gaps",
+      "where": "main#app > div.grid > section.card:nth-of-type(2) / main#app > div.grid > section.card:nth-of-type(3)",
+      "msg": "167px between these sections, +153% against the median 66px",
+      "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+      "check": "action-repeat",
+      "where": "section.card:nth-of-type(1) > div.row:nth-of-type(3) > div.actions:nth-of-type(2) > button:nth-of-type(4) \"details\"",
+      "msg": "\"details\" shows 3 times on the first screen at 1440px (page, page, page): three copies of one action on a screen read as clutter",
+      "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once"
+    },
+    {
+      "check": "moment-none",
+      "where": "(the page)",
+      "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+      "fix": "deal one (moments.mjs pick --page software) and mount it in its own section"
+    },
+    {
+      "check": "hero-screen",
+      "where": "main#app > div.eyebrow \"Base Sepolia · Demo market\"",
+      "msg": "the hero ends at 127px on a 900px screen, 773px above the fold: it ends at the fold, 1px either way (SR-1)",
+      "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter"
+    },
+    {
+      "check": "hero-screen",
+      "where": "main#app > div.topline \"Your dashboardManage your lending and bo\"",
+      "msg": "773px of the next section shows on the first screen (from 127px on a 900px screen): nothing below the hero shows at load (SR-1)",
+      "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)"
+    },
+    {
+      "check": "section-height",
+      "where": "main#app > div.notice \"Testnet market · Demo tokens have no mon\"",
+      "msg": "the section is 41px tall (0 screens), 859px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+      "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit"
+    },
+    {
+      "check": "section-air",
+      "where": "main#app > div.notice \"Testnet market · Demo tokens have no mon\"",
+      "msg": "the section shows no content: its content fills 0% of its 41px (55% or more) (SR-3)",
+      "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block"
+    },
+    {
+      "check": "one-section",
+      "where": "main#app > div.topline > div > h1 \"Your dashboard\"",
+      "msg": "the screen at scroll 0px (stride 0) shows 188px of section 5 and the heading of section 2 whole and the content of 4 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+      "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks"
+    },
+    {
+      "check": "one-section",
+      "where": "section.card > div.cardhead > div > h2 \"Borrowing power i\"",
+      "msg": "the screen at scroll 247px (the top of section 3) shows 188px of section 5 and the heading of section 5 whole and the content of 3 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+      "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks"
+    },
+    {
+      "check": "one-heading",
+      "where": "div.grid > section.card:nth-of-type(2) > div.cardhead > h2 \"Your borrows\"",
+      "msg": "the section holds 4 h2 headings: one per section, first in its .wrap (SR-5)",
+      "fix": "give each section one h2, first in its .wrap, and the hero only its h1"
+    },
+    {
+      "check": "one-heading",
+      "where": "section.card > div.cardhead > div > h2 \"Borrowing power i\"",
+      "msg": "headings of two sections show whole on one screen at 6 of 6 scroll positions (100%; at scroll 0, 50, 100, 150px), here with \"Your dashboard\": at most 3% on a desktop (SR-5)",
+      "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one"
+    },
+    {
+      "check": "container-edges",
+      "where": "main#app > section.card \"Borrowing power iAvailable to borrow $2,\"",
+      "msg": "the content of section 5 runs 121px from the left and 121px from the right (read from its outermost blocks: no .wrap): the page's container starts at 98px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+      "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone"
+    },
+    {
+      "check": "container-edges",
+      "where": "header.top \"MmarginDashboardMarketsLiquidationsActiv\"",
+      "msg": "the nav's content runs 78px from the left and 72px from the right (read from its outermost blocks: no .wrap): the page's container starts at 98px; 78 and 72px are not one margin (one container, equal margins, 2px either way) (SR-6)",
+      "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone"
+    },
+    {
+      "check": "container-edges",
+      "where": "div.sample \"DESIGN STUDY · ILLUSTRATIVE DATA\"",
+      "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 6 more like it: \"Base Sepolia · Demo mark\", \"Your dashboardManage you\", \"Testnet market · Demo to\") (SR-6)",
+      "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing"
+    },
+    {
+      "check": "container-edges",
+      "where": "header.top > div.logo > i \"M\"",
+      "msg": "a box runs 72-101px, outside the container lines of the nav at 98-1342px: full width is for background layers and grounds only (SR-6)",
+      "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only"
+    },
+    {
+      "check": "container-edges",
+      "where": "header.top > div.right > button.primary \"0x4B2C…8F31\"",
+      "msg": "a box runs 1239-1368px, outside the container lines of the nav at 98-1342px: full width is for background layers and grounds only (and 2 more like it: \"M\", \"0x4B2C…8F31\") (SR-6)",
+      "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only"
+    },
+    {
+      "check": "container-edges",
+      "where": "div.grid > section.card:nth-of-type(2) > div.cardhead > h2 \"Your borrows\"",
+      "msg": "the h2 starts 655px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+      "fix": "start the text on the container's left, or on the one split line every split shares"
+    },
+    {
+      "check": "container-edges",
+      "where": "div.grid > section.card:nth-of-type(4) > div.cardhead > h2 \"Assets to borrow\"",
+      "msg": "the h2 starts 655px right of the container's left: every h1 and h2 starts on it, 2px either way (and 2 more like it: \"Your supplies\", \"Assets to supply\") (SR-6)",
+      "fix": "start the text on the container's left, or on the one split line every split shares"
+    },
+    {
+      "check": "no-visual",
+      "where": "main#app > div.grid > section.card:nth-of-type(1) \"Your supplies\"",
+      "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+      "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+      "check": "no-visual",
+      "where": "main#app > div.grid > section.card:nth-of-type(3) \"Assets to supply\"",
+      "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+      "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+      "check": "text-only",
+      "where": "main#app > div.grid > section.card:nth-of-type(4) \"Assets to borrow\"",
+      "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+      "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground"
+    },
+    {
+      "check": "off-viewport",
+      "where": "div.row > div.actions > button.subtle \"Supply\"",
+      "msg": "at 320px wide it runs 16px past the screen's left edge (cut there: the page clips what runs past it)",
+      "fix": "keep it inside the screen at this width: let it shrink, wrap or stack"
+    },
+    {
+      "check": "container",
+      "where": "page",
+      "msg": "no .wrap",
+      "fix": "put the content in one .wrap"
+    }
+  ]
+}
