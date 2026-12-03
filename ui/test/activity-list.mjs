@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {mergeActivity, filterSortActivity} from '../src/activity-list.js';
+const user='0xabc', other='0xdef';
+const local=[{account:user,hash:'0x1',action:'supply',state:'Pending',time:100},{account:user,hash:null,action:'borrow',state:'Rejected locally',time:300},{account:other,hash:'0x2',action:'borrow',state:'Pending',time:400},{account:user,hash:'0x3',action:'repay',state:'Pending',time:200},{account:user,hash:'0x3',action:'repay',state:'Pending',time:200},{action:'broken'}];
+const chain=[{hash:'0x1',action:'Supply',state:'Success',time:120,block:42n},{hash:'0x4',action:'Borrow',state:'Success',time:150,block:45n}];
+const list=mergeActivity(local,chain,user);
+assert.equal(list.length,4,'preserve local rejection and one local pending, deduplicate hashes and exclude other accounts');
+assert.equal(list.find(x=>x.hash==='0x1').state,'Success','on-chain success supersedes stale local pending');
+assert.deepEqual(filterSortActivity(list,'all','newest').map(x=>x.time),[300,200,150,120]);
+assert.deepEqual(filterSortActivity(list,'all','oldest').map(x=>x.time),[120,150,200,300]);
+assert.deepEqual(filterSortActivity(list,'Borrow','newest').map(x=>x.time),[300,150],'filters are case insensitive');
+console.log('PASS: account scoped activity merge, filters and chronological ordering');
+const {persistActivityReceipts}=await import('../src/activity-list.js');
+const storage={value:JSON.stringify([{account:user,hash:'0x1',state:'Pending'},{account:other,hash:'0x2',state:'Pending'},{account:user,hash:'0x3',state:'Unknown (cleared locally)'}]),getItem(){return this.value},setItem(k,v){this.value=v}};
+persistActivityReceipts(storage,[{account:user,hash:'0x1',state:'Success',reconciled:true},{account:user,hash:'0x3',state:'Success',reconciled:true}]);
+assert.deepEqual(JSON.parse(storage.value).map(x=>x.state),['Success','Pending','Unknown (cleared locally)'],'persist receipts without overwriting another tab or a cleared record');
