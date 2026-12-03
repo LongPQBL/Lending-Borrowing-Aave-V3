@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {borrowCapacity} from '../src/borrow-capacity.js';
+const asset={decimals:6,price:100000000n,liquidity:700000000n,borrowCap:500000000n,totalDebt:100000000n,enabled:true,eligible:true};
+assert.equal(borrowCapacity(asset,30000000000n),300000000n,'account capacity is the limit');
+assert.equal(borrowCapacity(asset,100000000000n),400000000n,'reserve cap is the limit');
+assert.equal(borrowCapacity({...asset,liquidity:100000000n},100000000000n),100000000n,'liquidity is the limit');
+assert.equal(borrowCapacity({...asset,eligible:false},100000000000n),0n,'incompatible E-Mode blocks borrowing');
+assert.equal(borrowCapacity({...asset,enabled:false},100000000000n),0n,'disabled reserve blocks borrowing');
+assert.equal(borrowCapacity({...asset,price:0n},100000000000n),0n,'missing price cannot produce borrow capacity');
+console.log('PASS: estimated borrow capacity');
