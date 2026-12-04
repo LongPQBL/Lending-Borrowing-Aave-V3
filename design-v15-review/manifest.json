@@ -59,7 +59,7 @@
     },
     {
       "number": 7,
-      "group": "Dashboard · disconnected",
+      "group": "Dashboard · connected",
       "state": "warning",
       "static_image": "design-v10-dashboard/slate-warning.png",
       "app_image": null,
@@ -68,7 +68,7 @@
     },
     {
       "number": 8,
-      "group": "Dashboard · disconnected",
+      "group": "Dashboard · connected",
       "state": "liquidatable",
       "static_image": "design-v10-dashboard/slate-liquidation.png",
       "app_image": null,
@@ -77,7 +77,7 @@
     },
     {
       "number": 9,
-      "group": "Dashboard · disconnected",
+      "group": "Dashboard · connected",
       "state": "no-debt",
       "static_image": "design-v10-dashboard/slate-no-debt.png",
       "app_image": null,
@@ -86,7 +86,7 @@
     },
     {
       "number": 10,
-      "group": "Dashboard · disconnected",
+      "group": "Dashboard · data",
       "state": "table-loading",
       "static_image": "design-v10-dashboard/slate-loading.png",
       "app_image": null,
@@ -95,7 +95,7 @@
     },
     {
       "number": 11,
-      "group": "Dashboard · disconnected",
+      "group": "Dashboard · data",
       "state": "table-error",
       "static_image": "design-v10-dashboard/slate-error.png",
       "app_image": null,
@@ -341,9 +341,9 @@
       "group": "Supply",
       "state": "final-review",
       "static_image": "design-v14-modals/supply-final-review.png",
-      "app_image": "design-v14-review/live-desktop/supply-approval.png",
-      "image": "design-v14-review/live-desktop/supply-approval.png",
-      "source": "Application on local fork"
+      "app_image": "design-v15-review/captures/supply-final-review-actual.png",
+      "image": "design-v15-review/captures/supply-final-review-actual.png",
+      "source": "Application on local fork; controlled wallet or receipt"
     },
     {
       "number": 39,
@@ -611,9 +611,9 @@
       "group": "Collateral",
       "state": "default",
       "static_image": "design-v14-modals/collateral-default.png",
-      "app_image": "design-v14-review/live-desktop/collateral.png",
-      "image": "design-v14-review/live-desktop/collateral.png",
-      "source": "Application on local fork"
+      "app_image": "design-v15-review/captures/collateral-unsafe.png",
+      "image": "design-v15-review/captures/collateral-unsafe.png",
+      "source": "Application on local fork; controlled wallet or receipt"
     },
     {
       "number": 69,

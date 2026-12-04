@@ -63,3 +63,46 @@ html body dialog #source-trigger{display:flex;align-items:center;gap:7px;border:
 html body dialog #source-menu:not([hidden]){position:absolute;right:0;top:100%;z-index:5;display:grid;min-width:165px;padding:5px;background:#27343d;border:1px solid #647e90;border-radius:8px;box-shadow:0 8px 24px #0009}
 html body dialog #source-menu button{text-align:left;white-space:nowrap;border:0;background:transparent;padding:10px}
 html body dialog #source-menu button:hover{background:#405564}
+html body .add-options{min-width:250px;padding:8px}
+html body .add-options button{margin:0;padding:10px 12px;white-space:nowrap}
+html body .add-atoken-row{display:grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;gap:4px}
+html body .add-atoken-row a{display:grid;place-items:center;min-height:34px;text-decoration:none;border-radius:6px}
+html body .add-atoken-row a:hover{background:#293943}
+html body .borrower-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+html body .borrower-metrics div,html body .liquidation-estimate div{display:flex;flex-direction:column;gap:5px;min-width:0}
+html body .borrower-metrics span,html body .liquidation-estimate span{color:#a9b8c2;font-size:13px}
+html body .borrower-metrics strong{font-size:21px;font-variant-numeric:tabular-nums}
+html body .liquidation-eligible{color:#ffcf66}
+html body .borrower-assets{border-top:1px solid #303c45;margin:14px 0}
+html body .borrower-assets>div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #303c45}
+html body .liquidation-estimate{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 0}
+html body .liquidation-estimate strong{font-size:15px;font-variant-numeric:tabular-nums}
+html body .activity-row{display:grid;grid-template-columns:1fr .7fr 1.3fr 1fr;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #303c45;font-size:14px}
+html body .activity-row>*{min-width:0}
+html body .activity-row a{text-align:right}
+html body .activity-row span:nth-child(3){font-variant-numeric:tabular-nums}
+html body dialog:has(#liquidation-amount) label{display:block;margin-top:16px}
+html body dialog:has(#liquidation-amount) #liquidation-amount{width:calc(100% - 70px);font-size:20px}
+html body dialog:has(#liquidation-amount) #liquidation-max{margin-left:6px}
+html body dialog .collateral-impact{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px 0 18px;padding-bottom:16px;border-bottom:1px solid #3c4a55}
+html body dialog .collateral-impact span{color:#a9b8c2}
+html body dialog .collateral-impact strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+html body dialog .emode-choices{margin:12px 0 14px}
+html body dialog .emode-choice{padding:10px 14px}
+html body dialog .emode-choice small{margin-top:2px}
+html body dialog .emode-assets{padding:0;border-bottom:0}
+html body dialog .emode-assets>div>div{margin-top:5px}
+html body dialog .emode-health{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:14px 0 0;background:transparent;border:0;border-radius:0}
+html body dialog .emode-health strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+html body dialog #gas-fee:empty,html body dialog #status:empty{display:none}
+html body dialog #gas-fee[hidden]{display:none}
+html body dialog .liquidation-borrower{margin:16px 0 12px}
+html body dialog .liquidation-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+html body dialog .liquidation-pair label{margin:0;font-size:13px}
+html body dialog .liquidation-pair select{display:block;width:100%;margin-top:6px}
+html body dialog .liquidation-amount-label{margin:14px 0 6px;font-size:13px}
+html body dialog .liquidation-amount-row{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px}
+html body dialog:has(#liquidation-amount) .liquidation-amount-row #liquidation-amount{width:100%;min-width:0;font-size:20px}
+html body dialog:has(#liquidation-amount) .liquidation-amount-row #liquidation-max{margin:0}
+html body dialog #liquidation-preview{margin:14px 0}
+html body dialog .collateral-impact[hidden],html body dialog .emode-health[hidden]{display:none}
