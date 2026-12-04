@@ -20,6 +20,7 @@ Audit count: 86 images reviewed, 86 image paths present, 17 fork captures, 68 co
 - `npm run build` and review packaging: passed; the manifest contains 86 existing image files.
 - Signed Base Sepolia UI path: Faucet, E-Mode, Supply, collateral toggle, Borrow, Repay with aToken and Withdraw passed. The run used a controlled browser wallet backed by a real signing key.
 - Signed Base Sepolia liquidation with separate borrower and liquidator wallets passed; the test restored the oracle price in its cleanup block.
+- GitHub Pages deployment for commit `2d7ac7f` passed [CI](https://github.com/LongPQBL/Lending-Borrowing-Aave-V3/actions/runs/47312883862). Public smoke check loaded all 86 image URLs, opened Supply, and confirmed the compact network menu.
 
 ## Evidence limits
 

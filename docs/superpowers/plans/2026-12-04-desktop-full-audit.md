@@ -52,4 +52,4 @@
 - [x] Run `npm test`, `npm run test:ui-extra`, `npm run build` and relevant fork tests.
 - [x] Run signed Base Sepolia Faucet, Supply, Borrow, Repay, Withdraw, E-Mode, Collateral and Liquidation paths; verify receipts and oracle restoration.
 - [x] Publish a state-by-state audit with pass, controlled, blocked and defect counts.
-- [ ] Commit, push, wait for Pages CI, and smoke test the public URL plus all 86 image references.
+- [x] Commit, push, wait for Pages CI, and smoke test the public URL plus all 86 image references.
