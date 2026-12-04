@@ -15,6 +15,6 @@ try {
   await page.getByRole('button',{name:'Borrow',exact:true}).first().click();
   assert.match(await page.locator('#borrow-reason').innerText(),/borrowing power/i);
   await page.locator('#amount').fill('1');
-  assert.match(await page.locator('#preview').innerText(),/exceeds the estimated maximum/i,'out-of-bounds amount must not show an executable projected health factor');
+  assert.match(await page.locator('#amount-error').innerText(),/exceeds available borrowing capacity/i,'out-of-bounds amount explains the borrowing limit');
   console.log('PASS: borrow modal explains unavailable borrowing');
 } finally { await browser.close(); }

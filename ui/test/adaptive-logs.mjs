@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {getLogsAdaptive} from '../src/adaptive-logs.js';
+const requests=[];
+const logs=await getLogsAdaptive(async ({fromBlock,toBlock,...rest})=>{requests.push([fromBlock,toBlock,rest]);if(toBlock-fromBlock+1n>3n)throw Object.assign(new Error('eth_getLogs is limited to a 3 range'),{code:-32614});return Array.from({length:Number(toBlock-fromBlock+1n)},(_,i)=>({blockNumber:fromBlock+BigInt(i)}))},{address:'0x1',fromBlock:10n,toBlock:18n},8n);
+assert.deepEqual(logs.map(x=>x.blockNumber),[10n,11n,12n,13n,14n,15n,16n,17n,18n]);
+assert(requests.some(([a,b])=>b-a+1n>3n),'must adapt to actual provider range');
+assert(requests.every(([, ,rest])=>rest.address==='0x1'),'filters must be preserved');
+let calls=0;await assert.rejects(()=>getLogsAdaptive(async()=>{calls++;throw Error('authentication failed')},{fromBlock:0n,toBlock:100n},10n),/authentication failed/);assert.equal(calls,1,'do not split unrelated failures');
+await assert.rejects(()=>getLogsAdaptive(async()=>{throw Error('range too large')},{fromBlock:5n,toBlock:5n},1n),/range too large/);
+assert.deepEqual(await getLogsAdaptive(async()=>{throw Error('unexpected')},{fromBlock:2n,toBlock:1n}),[]);
+console.log('PASS: adaptive getLogs preserves coverage and surfaces failures');

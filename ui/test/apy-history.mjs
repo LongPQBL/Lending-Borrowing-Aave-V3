@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {historyBlocks,historySeries} from '../src/apy-history.js';
+assert.deepEqual(historyBlocks(500000n,100000n,100000n,4),[400000n,425000n,450000n,475000n,500000n]);
+assert.deepEqual(historyBlocks(105n,100n,100n,4),[100n,101n,102n,103n,105n]);
+assert.deepEqual(historyBlocks(100n,100n,100n,4),[100n]);
+const series=await historySeries([1n,2n,3n],async block=>{if(block===2n)throw Error('RPC failure');return [block,block*2n]});assert.deepEqual(series,[{block:1n,supply:1n,borrow:2n},{block:3n,supply:3n,borrow:6n}]);
+console.log('PASS: APY history uses ordered, bounded block samples and tolerates missing samples');
+const {historyChart}=await import('../src/apy-history.js');
+assert.equal(historyChart([], 'supply'),null);
+const graph=historyChart([{block:1n,supply:0n,borrow:0n},{block:2n,supply:10n**26n,borrow:2n*10n**26n}],'supply');
+assert.match(graph,/Block 2/);assert.match(graph,/<svg/);assert.match(graph,/10\.52%/);

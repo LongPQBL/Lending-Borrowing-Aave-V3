@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'ui/**'
+      - 'design-v14-review/**'
+      - 'design-v15-review/**'
+      - 'docs/desktop-86-inventory.json'
       - 'docs/design-review.html'
       - 'docs/design-v2-review.html'
       - 'docs/design-v3-review.html'
@@ -37,6 +40,22 @@ jobs:
       - name: Check production dependency audit
         working-directory: ui
         run: npm audit --omit=dev
+      - name: Install test browser
+        working-directory: ui
+        run: |
+          npx playwright install --with-deps chromium
+          CHROME_BINARY=$(node -p 'require("playwright").chromium.executablePath()')
+          echo "CHROME_PATH=$CHROME_BINARY" >> "$GITHUB_ENV"
+      - name: Test interface
+        working-directory: ui
+        run: |
+          npm run dev -- --port 5173 > /tmp/aave-vite.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:5173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          npm test
+          npm run test:ui-extra
       - name: Build site
         working-directory: ui
         run: npm run build
@@ -45,6 +64,7 @@ jobs:
           cp docs/design-review.html ui/dist/design-review.html
           cp docs/design-v2-review.html ui/dist/design-v2-review.html
           cp docs/design-v3-review.html ui/dist/design-v3-review.html
+          cd ui && node test/package-review.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ui/dist

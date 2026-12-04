@@ -16,6 +16,8 @@ npm run dev
 
 Open the local URL shown by Vite and connect a wallet configured for Base Sepolia. Market data is public. A browser wallet is required for transactions. The interface is under active development: consult the [implementation plan](docs/implementation-plan.md) and test results before relying on a feature.
 
+The [86-state desktop review](design-v15-review/index.html) includes local-fork captures and controlled UI states. The gallery labels each image source; it does not represent 86 live-wallet transactions.
+
 ## Contract source and checks
 
 The testnet asset and deployment sources are in `contracts/`. They are intended to be staged under the scripts directory of the pinned Aave Origin checkout described in `contracts/README.md`. Deployment source uses test-only mutable price feeds and an unrestricted faucet: never use these contracts with real value.

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {netApy} from '../src/net-apy.js';
+const ray=10n**27n, asset=(supply,stable,variable,liquidityRate,stableRate,variableRate,price=100000000n)=>({decimals:0,price,user:[supply,stable,variable,0n,0n,stableRate,0n,0n,false],market:[0n,0n,0n,0n,0n,liquidityRate,variableRate]});
+assert.equal(netApy([]),null);
+assert.equal(netApy([asset(100n,0n,100n,ray/20n,0n,ray/10n)]),null,'zero equity must not produce an infinite APY');
+assert.equal(netApy([asset(100n,0n,0n,ray/20n,0n,0n,0n)]),null,'missing price must not be presented as a calculated yield');
+const annual=r=>Math.expm1(Math.log1p(r/31536000)*31536000);
+const actual=netApy([asset(1000n,100n,300n,ray/20n,ray/25n,ray/10n)]);
+assert.ok(Math.abs(actual-(1000*annual(.05)-100*annual(.04)-300*annual(.1))/600)<1e-10,'interest divided by net worth includes stable and variable debt');
+assert.ok(netApy([asset(100n,0n,50n,0n,0n,ray/10n)])<0,'negative net yield must be retained');
+console.log('PASS: net APY uses priced supplied assets, both debt types and positive net worth');

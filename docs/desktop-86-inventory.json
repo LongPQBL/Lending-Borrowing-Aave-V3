@@ -1,0 +1,608 @@
+{
+  "source_inventory": "design-v3/inventory.md",
+  "description": "Static Slate designs are illustrative; app screenshots are local-fork captures. null means no exact evidence has been mapped.",
+  "states": [
+    {
+      "number": 1,
+      "group": "Dashboard",
+      "state": "default",
+      "static_image": "design-v10-dashboard/slate-default.png",
+      "app_image": "design-v14-review/live-desktop/dashboard-position.png"
+    },
+    {
+      "number": 2,
+      "group": "Markets",
+      "state": "default",
+      "static_image": "design-v14-pages/markets-default.png",
+      "app_image": "design-v14-review/live-desktop/markets.png"
+    },
+    {
+      "number": 3,
+      "group": "Asset details",
+      "state": "default",
+      "static_image": "design-v14-pages/asset-default.png",
+      "app_image": "design-v14-review/live-desktop/asset-detail.png"
+    },
+    {
+      "number": 4,
+      "group": "Liquidations",
+      "state": "default",
+      "static_image": "design-v14-pages/liquidations-default.png",
+      "app_image": "design-v14-review/live-desktop/liquidations.png"
+    },
+    {
+      "number": 5,
+      "group": "Activity",
+      "state": "default",
+      "static_image": "design-v14-pages/activity-default.png",
+      "app_image": null
+    },
+    {
+      "number": 6,
+      "group": "Dashboard · disconnected",
+      "state": "empty",
+      "static_image": "design-v10-dashboard/slate-disconnected.png",
+      "app_image": "design-v14-review/live-desktop/dashboard-disconnected.png"
+    },
+    {
+      "number": 7,
+      "group": "Dashboard · disconnected",
+      "state": "warning",
+      "static_image": "design-v10-dashboard/slate-warning.png",
+      "app_image": null
+    },
+    {
+      "number": 8,
+      "group": "Dashboard · disconnected",
+      "state": "liquidatable",
+      "static_image": "design-v10-dashboard/slate-liquidation.png",
+      "app_image": null
+    },
+    {
+      "number": 9,
+      "group": "Dashboard · disconnected",
+      "state": "no-debt",
+      "static_image": "design-v10-dashboard/slate-no-debt.png",
+      "app_image": null
+    },
+    {
+      "number": 10,
+      "group": "Dashboard · disconnected",
+      "state": "table-loading",
+      "static_image": "design-v10-dashboard/slate-loading.png",
+      "app_image": null
+    },
+    {
+      "number": 11,
+      "group": "Dashboard · disconnected",
+      "state": "table-error",
+      "static_image": "design-v10-dashboard/slate-error.png",
+      "app_image": null
+    },
+    {
+      "number": 12,
+      "group": "Markets · no results",
+      "state": "empty",
+      "static_image": "design-v14-pages/markets-empty.png",
+      "app_image": null
+    },
+    {
+      "number": 13,
+      "group": "Markets · no results",
+      "state": "loading",
+      "static_image": "design-v14-pages/markets-loading.png",
+      "app_image": null
+    },
+    {
+      "number": 14,
+      "group": "Markets · no results",
+      "state": "error",
+      "static_image": "design-v14-pages/markets-error.png",
+      "app_image": null
+    },
+    {
+      "number": 15,
+      "group": "Network selector",
+      "state": "default",
+      "static_image": "design-v14-aux/network-default.png",
+      "app_image": null
+    },
+    {
+      "number": 16,
+      "group": "Terminology tooltip",
+      "state": "default",
+      "static_image": "design-v14-aux/tooltip-health.png",
+      "app_image": null
+    },
+    {
+      "number": 17,
+      "group": "Terminology tooltip",
+      "state": "apy",
+      "static_image": "design-v14-aux/tooltip-apy.png",
+      "app_image": null
+    },
+    {
+      "number": 18,
+      "group": "Terminology tooltip",
+      "state": "ltv",
+      "static_image": "design-v14-aux/tooltip-ltv.png",
+      "app_image": null
+    },
+    {
+      "number": 19,
+      "group": "Terminology tooltip",
+      "state": "threshold",
+      "static_image": "design-v14-aux/tooltip-threshold.png",
+      "app_image": null
+    },
+    {
+      "number": 20,
+      "group": "Terminology tooltip",
+      "state": "penalty",
+      "static_image": "design-v14-aux/tooltip-penalty.png",
+      "app_image": null
+    },
+    {
+      "number": 21,
+      "group": "Terminology tooltip",
+      "state": "collateral",
+      "static_image": "design-v14-aux/tooltip-collateral.png",
+      "app_image": null
+    },
+    {
+      "number": 22,
+      "group": "Connect wallet",
+      "state": "default",
+      "static_image": "design-v14-aux/connect-default.png",
+      "app_image": "design-v14-review/live-desktop/wallet-options.png"
+    },
+    {
+      "number": 23,
+      "group": "Connect wallet",
+      "state": "pending",
+      "static_image": "design-v14-aux/connect-pending.png",
+      "app_image": null
+    },
+    {
+      "number": 24,
+      "group": "Connect wallet",
+      "state": "error",
+      "static_image": null,
+      "app_image": "design-v14-review/live-desktop/wallet-error.png"
+    },
+    {
+      "number": 25,
+      "group": "Connect wallet",
+      "state": "no-provider",
+      "static_image": "design-v14-aux/connect-no-provider.png",
+      "app_image": null
+    },
+    {
+      "number": 26,
+      "group": "Connect wallet",
+      "state": "wrong-network",
+      "static_image": "design-v14-aux/connect-wrong-network.png",
+      "app_image": null
+    },
+    {
+      "number": 27,
+      "group": "Connected wallet",
+      "state": "default",
+      "static_image": "design-v14-aux/wallet-default.png",
+      "app_image": null
+    },
+    {
+      "number": 28,
+      "group": "Unresolved transaction recovery",
+      "state": "default",
+      "static_image": "design-v14-aux/recovery-default.png",
+      "app_image": null
+    },
+    {
+      "number": 29,
+      "group": "Faucet",
+      "state": "default",
+      "static_image": "design-v14-aux/faucet-default.png",
+      "app_image": "design-v14-review/live-desktop/faucet.png"
+    },
+    {
+      "number": 30,
+      "group": "Faucet",
+      "state": "pending",
+      "static_image": "design-v14-aux/faucet-pending.png",
+      "app_image": null
+    },
+    {
+      "number": 31,
+      "group": "Faucet",
+      "state": "success",
+      "static_image": "design-v14-aux/faucet-success.png",
+      "app_image": null
+    },
+    {
+      "number": 32,
+      "group": "Faucet",
+      "state": "error",
+      "static_image": "design-v14-aux/faucet-error.png",
+      "app_image": null
+    },
+    {
+      "number": 33,
+      "group": "Supply",
+      "state": "empty",
+      "static_image": "design-v14-modals/supply-empty.png",
+      "app_image": "design-v14-review/live-desktop/supply.png"
+    },
+    {
+      "number": 34,
+      "group": "Supply",
+      "state": "default",
+      "static_image": "design-v14-modals/supply-default.png",
+      "app_image": "design-v14-review/live-desktop/supply-amount.png"
+    },
+    {
+      "number": 35,
+      "group": "Supply",
+      "state": "review",
+      "static_image": "design-v14-modals/supply-review.png",
+      "app_image": "design-v14-review/live-desktop/supply-review.png"
+    },
+    {
+      "number": 36,
+      "group": "Supply",
+      "state": "approval",
+      "static_image": "design-v14-modals/supply-approval.png",
+      "app_image": null
+    },
+    {
+      "number": 37,
+      "group": "Supply",
+      "state": "approval-pending",
+      "static_image": "design-v14-modals/supply-approval-pending.png",
+      "app_image": null
+    },
+    {
+      "number": 38,
+      "group": "Supply",
+      "state": "final-review",
+      "static_image": "design-v14-modals/supply-final-review.png",
+      "app_image": "design-v14-review/live-desktop/supply-approval.png"
+    },
+    {
+      "number": 39,
+      "group": "Supply",
+      "state": "pending",
+      "static_image": "design-v14-modals/supply-pending.png",
+      "app_image": null
+    },
+    {
+      "number": 40,
+      "group": "Supply",
+      "state": "success",
+      "static_image": "design-v14-modals/supply-success.png",
+      "app_image": "design-v14-review/live-desktop/supply-confirmed.png"
+    },
+    {
+      "number": 41,
+      "group": "Supply",
+      "state": "error",
+      "static_image": "design-v14-modals/supply-error.png",
+      "app_image": null
+    },
+    {
+      "number": 42,
+      "group": "Supply",
+      "state": "rejected",
+      "static_image": "design-v14-modals/supply-rejected.png",
+      "app_image": null
+    },
+    {
+      "number": 43,
+      "group": "Withdraw",
+      "state": "empty",
+      "static_image": "design-v14-modals/withdraw-empty.png",
+      "app_image": "design-v14-review/live-desktop/withdraw.png"
+    },
+    {
+      "number": 44,
+      "group": "Withdraw",
+      "state": "default",
+      "static_image": "design-v14-modals/withdraw-default.png",
+      "app_image": "design-v14-review/live-desktop/withdraw-amount.png"
+    },
+    {
+      "number": 45,
+      "group": "Withdraw",
+      "state": "review",
+      "static_image": "design-v14-modals/withdraw-review.png",
+      "app_image": null
+    },
+    {
+      "number": 46,
+      "group": "Withdraw",
+      "state": "pending",
+      "static_image": "design-v14-modals/withdraw-pending.png",
+      "app_image": null
+    },
+    {
+      "number": 47,
+      "group": "Withdraw",
+      "state": "success",
+      "static_image": "design-v14-modals/withdraw-success.png",
+      "app_image": null
+    },
+    {
+      "number": 48,
+      "group": "Withdraw",
+      "state": "error",
+      "static_image": "design-v14-modals/withdraw-error.png",
+      "app_image": null
+    },
+    {
+      "number": 49,
+      "group": "Withdraw",
+      "state": "rejected",
+      "static_image": "design-v14-modals/withdraw-rejected.png",
+      "app_image": null
+    },
+    {
+      "number": 50,
+      "group": "Borrow",
+      "state": "empty",
+      "static_image": "design-v14-modals/borrow-empty.png",
+      "app_image": "design-v14-review/live-desktop/borrow.png"
+    },
+    {
+      "number": 51,
+      "group": "Borrow",
+      "state": "default",
+      "static_image": "design-v14-modals/borrow-default.png",
+      "app_image": "design-v14-review/live-desktop/borrow-amount.png"
+    },
+    {
+      "number": 52,
+      "group": "Borrow",
+      "state": "review",
+      "static_image": "design-v14-modals/borrow-review.png",
+      "app_image": null
+    },
+    {
+      "number": 53,
+      "group": "Borrow",
+      "state": "pending",
+      "static_image": "design-v14-modals/borrow-pending.png",
+      "app_image": null
+    },
+    {
+      "number": 54,
+      "group": "Borrow",
+      "state": "success",
+      "static_image": "design-v14-modals/borrow-success.png",
+      "app_image": null
+    },
+    {
+      "number": 55,
+      "group": "Borrow",
+      "state": "error",
+      "static_image": "design-v14-modals/borrow-error.png",
+      "app_image": null
+    },
+    {
+      "number": 56,
+      "group": "Borrow",
+      "state": "rejected",
+      "static_image": "design-v14-modals/borrow-rejected.png",
+      "app_image": null
+    },
+    {
+      "number": 57,
+      "group": "Repay",
+      "state": "empty",
+      "static_image": "design-v14-modals/repay-empty.png",
+      "app_image": "design-v14-review/live-desktop/repay.png"
+    },
+    {
+      "number": 58,
+      "group": "Repay",
+      "state": "default",
+      "static_image": "design-v14-modals/repay-default.png",
+      "app_image": "design-v14-review/live-desktop/repay-amount.png"
+    },
+    {
+      "number": 59,
+      "group": "Repay",
+      "state": "source",
+      "static_image": "design-v14-modals/repay-source.png",
+      "app_image": null
+    },
+    {
+      "number": 60,
+      "group": "Repay",
+      "state": "review",
+      "static_image": "design-v14-modals/repay-review.png",
+      "app_image": null
+    },
+    {
+      "number": 61,
+      "group": "Repay",
+      "state": "approval",
+      "static_image": "design-v14-modals/repay-approval.png",
+      "app_image": null
+    },
+    {
+      "number": 62,
+      "group": "Repay",
+      "state": "approval-pending",
+      "static_image": "design-v14-modals/repay-approval-pending.png",
+      "app_image": null
+    },
+    {
+      "number": 63,
+      "group": "Repay",
+      "state": "final-review",
+      "static_image": "design-v14-modals/repay-final-review.png",
+      "app_image": null
+    },
+    {
+      "number": 64,
+      "group": "Repay",
+      "state": "pending",
+      "static_image": "design-v14-modals/repay-pending.png",
+      "app_image": null
+    },
+    {
+      "number": 65,
+      "group": "Repay",
+      "state": "success",
+      "static_image": "design-v14-modals/repay-success.png",
+      "app_image": null
+    },
+    {
+      "number": 66,
+      "group": "Repay",
+      "state": "error",
+      "static_image": "design-v14-modals/repay-error.png",
+      "app_image": null
+    },
+    {
+      "number": 67,
+      "group": "Repay",
+      "state": "rejected",
+      "static_image": "design-v14-modals/repay-rejected.png",
+      "app_image": null
+    },
+    {
+      "number": 68,
+      "group": "Collateral",
+      "state": "default",
+      "static_image": "design-v14-modals/collateral-default.png",
+      "app_image": "design-v14-review/live-desktop/collateral.png"
+    },
+    {
+      "number": 69,
+      "group": "Collateral",
+      "state": "enable",
+      "static_image": "design-v14-modals/collateral-enable.png",
+      "app_image": null
+    },
+    {
+      "number": 70,
+      "group": "Collateral",
+      "state": "pending",
+      "static_image": "design-v14-modals/collateral-pending.png",
+      "app_image": null
+    },
+    {
+      "number": 71,
+      "group": "Collateral",
+      "state": "success",
+      "static_image": "design-v14-modals/collateral-success.png",
+      "app_image": null
+    },
+    {
+      "number": 72,
+      "group": "Collateral",
+      "state": "error",
+      "static_image": "design-v14-modals/collateral-error.png",
+      "app_image": null
+    },
+    {
+      "number": 73,
+      "group": "E-Mode",
+      "state": "default",
+      "static_image": "design-v14-modals/e-mode-default.png",
+      "app_image": "design-v14-review/live-desktop/emode.png"
+    },
+    {
+      "number": 74,
+      "group": "E-Mode",
+      "state": "incompatible",
+      "static_image": "design-v14-modals/e-mode-incompatible.png",
+      "app_image": null
+    },
+    {
+      "number": 75,
+      "group": "E-Mode",
+      "state": "pending",
+      "static_image": "design-v14-modals/e-mode-pending.png",
+      "app_image": null
+    },
+    {
+      "number": 76,
+      "group": "E-Mode",
+      "state": "success",
+      "static_image": "design-v14-modals/e-mode-success.png",
+      "app_image": null
+    },
+    {
+      "number": 77,
+      "group": "E-Mode",
+      "state": "error",
+      "static_image": "design-v14-modals/e-mode-error.png",
+      "app_image": null
+    },
+    {
+      "number": 78,
+      "group": "Liquidation",
+      "state": "default",
+      "static_image": "design-v14-modals/liquidation-default.png",
+      "app_image": null
+    },
+    {
+      "number": 79,
+      "group": "Liquidation",
+      "state": "review",
+      "static_image": "design-v14-modals/liquidation-review.png",
+      "app_image": null
+    },
+    {
+      "number": 80,
+      "group": "Liquidation",
+      "state": "approval",
+      "static_image": "design-v14-modals/liquidation-approval.png",
+      "app_image": null
+    },
+    {
+      "number": 81,
+      "group": "Liquidation",
+      "state": "final-review",
+      "static_image": "design-v14-modals/liquidation-final-review.png",
+      "app_image": null
+    },
+    {
+      "number": 82,
+      "group": "Liquidation",
+      "state": "changed",
+      "static_image": "design-v14-modals/liquidation-changed.png",
+      "app_image": null
+    },
+    {
+      "number": 83,
+      "group": "Liquidation",
+      "state": "pending",
+      "static_image": "design-v14-modals/liquidation-pending.png",
+      "app_image": null
+    },
+    {
+      "number": 84,
+      "group": "Liquidation",
+      "state": "success",
+      "static_image": "design-v14-modals/liquidation-success.png",
+      "app_image": null
+    },
+    {
+      "number": 85,
+      "group": "Liquidation",
+      "state": "error",
+      "static_image": "design-v14-modals/liquidation-error.png",
+      "app_image": null
+    },
+    {
+      "number": 86,
+      "group": "Add to wallet",
+      "state": "default",
+      "static_image": "design-v14-aux/add-wallet-default.png",
+      "app_image": null
+    }
+  ]
+}

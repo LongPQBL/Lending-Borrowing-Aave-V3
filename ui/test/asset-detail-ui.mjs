@@ -5,10 +5,10 @@ try {
   const page=await browser.newPage({viewport:{width:390,height:844}});
   await page.addInitScript(()=>{window.watched=[];window.watchResult=true;window.ethereum={on(){},request:async request=>{if(request.method==='wallet_switchEthereumChain')return null;if(request.method==='wallet_watchAsset'){window.watched.push(request.params.options);return window.watchResult}throw Error('Unsupported '+request.method)}}});
   await page.goto((process.env.DEMO_UI_URL||'http://127.0.0.1:5173/')+'#asset-1',{waitUntil:'networkidle'});
-  await page.getByRole('heading',{name:'Demo Dollar · dUSD'}).waitFor({timeout:30000});
+  await page.getByRole('heading',{name:'Demo Dollar dUSD'}).waitFor({timeout:30000});
   assert.equal(await page.getByLabel('dUSD token icon').count(),1);
   const token=page.getByRole('link',{name:'View dUSD token contract on Base Sepolia explorer'});
-  const atoken=page.getByRole('link',{name:'View adUSD aToken contract on Base Sepolia explorer'});
+  const atoken=page.getByRole('link',{name:'View adUSD aToken contract on Base Sepolia explorer',includeHidden:true});
   assert.match(await token.getAttribute('href'),/0x7f694cEd11Ac412347f141AE91B715d01C5Dc4b8$/i);
   assert.match(await atoken.getAttribute('href'),/0x[0-9a-f]{40}$/i);
   assert.match(await page.locator('#asset-position').innerText(),/connect your wallet/i);

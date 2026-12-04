@@ -1,0 +1,1 @@
+import {amountField} from '../src/amount-field.js';import assert from 'node:assert/strict';const html=amountField({action:'Repay',symbol:'dUSD',usd:true});assert.match(html,/id="source-menu"/);assert.match(html,/aria-expanded="false"/);assert.match(html,/data-source="wallet"/);assert.match(html,/data-source="atoken"/);console.log('PASS: Repay exposes an accessible source menu');
